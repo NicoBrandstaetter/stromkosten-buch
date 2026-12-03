@@ -1,0 +1,51 @@
+alias: Ein-Aus-Test
+description: Schaltet ein Gerät zweimal ein und aus.
+mode: single
+fields:
+  geraet:
+    name: Gerät
+    required: true
+    selector:
+      entity:
+        domain: [switch, light, media_player, fan]
+  minuten_an:
+    name: Minuten an
+    default: 5
+    selector:
+      number: {min: 1, max: 30}
+  minuten_aus:
+    name: Minuten aus
+    default: 4
+    selector:
+      number: {min: 1, max: 30}
+sequence:
+  - action: homeassistant.turn_off
+    target:
+      entity_id: "{{ geraet }}"
+  - action: logbook.log
+    data:
+      name: Ein-Aus-Test
+      message: "Ruhephase, {{ geraet }} aus"
+  - delay:
+      minutes: "{{ minuten_aus | int(4) }}"
+  - repeat:
+      count: 2
+      sequence:
+        - action: homeassistant.turn_on
+          target:
+            entity_id: "{{ geraet }}"
+        - action: logbook.log
+          data:
+            name: Ein-Aus-Test
+            message: "Durchgang {{ repeat.index }}: an"
+        - delay:
+            minutes: "{{ minuten_an | int(5) }}"
+        - action: homeassistant.turn_off
+          target:
+            entity_id: "{{ geraet }}"
+        - action: logbook.log
+          data:
+            name: Ein-Aus-Test
+            message: "Durchgang {{ repeat.index }}: aus"
+        - delay:
+            minutes: "{{ minuten_aus | int(4) }}"

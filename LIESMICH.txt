@@ -1,0 +1,33 @@
+Stromkosten im Griff mit Home Assistant (Ausgabe 2027), Nico Brandstätter
+Die Vorlagen aus dem Buch, nach Kapitel sortiert. Getestet mit Home Assistant 2026.11.
+
+So benutzt du sie:
+- "automation-...": im Automationseditor neue Automation anlegen, oben rechts
+  Menü > "In YAML bearbeiten", Inhalt einfügen, speichern.
+- "dashboard": Dashboard bearbeiten > Menü > Rohkonfigurationseditor, einfügen.
+- "rangliste-markdown-karte": Inhalt einer Markdown-Karte (Kapitel 8).
+- "skript-ein-aus-test" (Kapitel 10): unter Einstellungen > Automationen & Szenen >
+  Skripte ein neues Skript anlegen, Menü > "In YAML bearbeiten", einfügen.
+- "karte-durchgang" (Kapitel 14): Dashboard bearbeiten > Karte hinzufügen >
+  Manuell, einfügen. Die fünf Helfer dafür legst du vorher an (Tabelle im Kapitel).
+- "template-sensoren": gehören in die configuration.yaml unter
+      template:
+        - sensor:
+  (die Zeilen fangen eingerückt mit "- name:" an).
+- "sensor": gehört unter "sensor:" in die configuration.yaml.
+- "utility_meter", "recorder", "template": Abschnitte für die configuration.yaml.
+  Jeden Abschnittsnamen (template:, sensor:, utility_meter:, recorder:) nur EINMAL
+  verwenden, weitere Einträge darunter anhängen.
+- "uart" (Kapitel 4, Weg B): ESPHome-Konfiguration für den Selbstbau-Lesekopf.
+- "statistik_uebertragen.py" (Kapitel 20): alte Zähler-Statistik in einen neuen
+  Sensor übertragen. Anleitung steht oben in der Datei. Vorher Sicherung machen!
+Danach Einstellungen > Werkzeuge > YAML > "Konfiguration prüfen", dann neu starten.
+
+Ersetze die Sensornamen durch deine eigenen, vor allem:
+  sensor.obi_sensor_abc123_verbrauch -> Zählerstand deines Lesekopfs
+  sensor.stromzahler_bezug           -> dein Zählerstand in kWh (Kapitel 3)
+  sensor.kaffeemaschine_...          -> Sensoren deiner Messsteckdosen
+  notify.mobile_app_iphone           -> dein Handy
+Den Helfer input_number.strompreis legst du vorher an (Kapitel 5).
+
+Ohne Gewähr. Keine Passwörter oder Schlüssel in diesen Dateien.

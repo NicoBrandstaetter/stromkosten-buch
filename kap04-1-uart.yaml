@@ -1,0 +1,30 @@
+uart:
+  id: zaehler_uart
+  rx_pin: GPIO16
+  baud_rate: 9600
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+
+sml:
+  id: mein_zaehler
+  uart_id: zaehler_uart
+
+sensor:
+  - platform: sml
+    name: "Zählerstand Bezug"
+    sml_id: mein_zaehler
+    obis_code: "1-0:1.8.0"
+    unit_of_measurement: kWh
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.0001
+  - platform: sml
+    name: "Leistung"
+    sml_id: mein_zaehler
+    obis_code: "1-0:16.7.0"
+    unit_of_measurement: W
+    device_class: power
+    state_class: measurement

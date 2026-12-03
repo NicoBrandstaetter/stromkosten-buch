@@ -1,0 +1,13 @@
+alias: Strom heute ungewöhnlich hoch
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.strom_heute
+    above: 10
+actions:
+  - action: persistent_notification.create
+    data:
+      title: Stromverbrauch
+      message: >
+        Heute schon {{ states('sensor.strom_heute') | float(0) | round(1)
+        | string | replace('.', ',') }} kWh. Sonst sind es meist 5 bis 9 kWh am Tag.
+mode: single

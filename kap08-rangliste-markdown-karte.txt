@@ -1,0 +1,20 @@
+{% set preis = states('input_number.strompreis') | float(0) %}
+{% set gesamt = states('sensor.strom_monat') | float(0) %}
+{% set geraete = [
+  ('Kaffeemaschine', 'sensor.kaffeemaschine_der_verbrauch_dieses_monats'),
+  ('E-Bike', 'sensor.ebike1_der_verbrauch_dieses_monats'),
+] %}
+{% set ns = namespace(liste=[], summe=0) %}
+{% for name, e in geraete %}
+  {% set kwh = states(e) | float(0) %}
+  {% set ns.summe = ns.summe + kwh %}
+  {% set ns.liste = ns.liste + [{'name': name, 'kwh': kwh}] %}
+{% endfor %}
+| Gerät | kWh | Euro |
+|:--|--:|--:|
+{% for g in ns.liste | sort(attribute='kwh', reverse=true) -%}
+| {{ g.name }} | {{ g.kwh | round(1) | string | replace('.', ',') }} | {{ '%.2f' | format(g.kwh * preis) | replace('.', ',') }} |
+{% endfor -%}
+{% if gesamt > ns.summe -%}
+| nicht erfasst | {{ (gesamt - ns.summe) | round(1) | string | replace('.', ',') }} | {{ '%.2f' | format((gesamt - ns.summe) * preis) | replace('.', ',') }} |
+{% endif %}

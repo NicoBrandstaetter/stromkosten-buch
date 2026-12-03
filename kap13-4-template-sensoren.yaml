@@ -1,0 +1,8 @@
+      - name: "Grundlast pro Jahr"
+        unique_id: grundlast_pro_jahr
+        unit_of_measurement: "€"
+        icon: mdi:cash-clock
+        state: >
+          {{ (states('sensor.grundlast') | float(0) * 8760
+              * states('input_number.strompreis') | float(0)) | round(0) }}
+        availability: "{{ states('sensor.grundlast') | float(-1) > 0 }}"

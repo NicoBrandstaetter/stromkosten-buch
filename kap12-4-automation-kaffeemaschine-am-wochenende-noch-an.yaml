@@ -1,0 +1,23 @@
+alias: Kaffeemaschine am Wochenende noch an
+triggers:
+  - trigger: time
+    at: "10:00:00"
+  - trigger: time
+    at: "12:00:00"
+  - trigger: time
+    at: "14:00:00"
+conditions:
+  - condition: time
+    weekday: [sat, sun]
+  - condition: numeric_state
+    entity_id: sensor.kaffeemaschine_spitze_15_minuten
+    above: 500
+actions:
+  - action: persistent_notification.create
+    data:
+      title: Kaffeemaschine
+      notification_id: kaffee_wochenende
+      message: >
+        Die Kaffeemaschine hält noch warm. Wenn der nächste Kaffee mehr als
+        1,5 Stunden hin ist, ist Ausschalten billiger.
+mode: single

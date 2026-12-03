@@ -1,0 +1,35 @@
+      - name: "Verbrauch seit Ablesung"
+        unique_id: verbrauch_seit_ablesung
+        unit_of_measurement: "kWh"
+        state: >
+          {{ (states('sensor.stromzahler_bezug') | float(0)
+              - states('input_number.zahlerstand_ablesung') | float(0)) | round(1) }}
+        availability: "{{ states('sensor.stromzahler_bezug') | is_number }}"
+      - name: "Tage seit Ablesung"
+        unique_id: tage_seit_ablesung
+        unit_of_measurement: "d"
+        state: >
+          {{ ((now() - (states('input_datetime.ablesetag') | as_datetime | as_local))
+              .total_seconds() / 86400) | round(1) }}
+      - name: "Jahresprognose Verbrauch"
+        unique_id: jahresprognose_verbrauch
+        unit_of_measurement: "kWh"
+        state: >
+          {{ (states('sensor.verbrauch_seit_ablesung') | float(0)
+              / states('sensor.tage_seit_ablesung') | float(1) * 365) | round(0) }}
+        availability: "{{ states('sensor.tage_seit_ablesung') | float(0) >= 7 }}"
+      - name: "Jahresprognose Kosten"
+        unique_id: jahresprognose_kosten
+        unit_of_measurement: "€"
+        state: >
+          {{ (states('sensor.jahresprognose_verbrauch') | float(0)
+              * states('input_number.strompreis') | float(0)
+              + states('input_number.grundpreis_pro_monat') | float(0) * 12) | round(0) }}
+        availability: "{{ states('sensor.jahresprognose_verbrauch') | is_number }}"
+      - name: "Nachzahlung Prognose"
+        unique_id: nachzahlung_prognose
+        unit_of_measurement: "€"
+        state: >
+          {{ (states('sensor.jahresprognose_kosten') | float(0)
+              - states('input_number.abschlag_pro_monat') | float(0) * 12) | round(0) }}
+        availability: "{{ states('sensor.jahresprognose_kosten') | is_number }}"

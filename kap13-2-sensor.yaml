@@ -1,0 +1,8 @@
+  - platform: derivative
+    name: "Leistung am Zähler"
+    unique_id: leistung_am_zaehler
+    source: sensor.stromzahler_bezug
+    unit_time: h
+    unit: kW
+    round: 3
+    time_window: "00:05:00"

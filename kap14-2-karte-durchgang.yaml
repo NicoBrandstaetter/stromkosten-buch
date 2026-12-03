@@ -1,0 +1,9 @@
+type: entities
+title: Was kostet ein Durchgang?
+entities:
+  - entity: input_select.durchgang_gerat
+    name: Gerät
+  - entity: input_boolean.durchgang_messen
+    name: Messung läuft
+  - entity: input_text.durchgang_ergebnis
+    name: Letztes Ergebnis

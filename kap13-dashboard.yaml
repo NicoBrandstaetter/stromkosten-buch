@@ -1,0 +1,83 @@
+views:
+  - title: Strom
+    path: strom
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Heute
+            icon: "mdi:calendar-today"
+          - type: tile
+            entity: sensor.strom_heute
+            name: Verbrauch heute
+          - type: tile
+            entity: sensor.strom_kosten_heute
+            name: Kosten heute
+          - type: tile
+            entity: sensor.leistung_am_zahler
+            name: Leistung gerade
+            grid_options:
+              columns: 12
+          - type: history-graph
+            entities:
+              - entity: sensor.leistung_am_zahler
+                name: Leistung
+            hours_to_show: 24
+            title: Letzte 24 Stunden
+            grid_options:
+              columns: 12
+              rows: 4
+      - type: grid
+        cards:
+          - type: heading
+            heading: Dieser Monat
+            icon: "mdi:calendar-month"
+          - type: tile
+            entity: sensor.strom_monat
+            name: Verbrauch Monat
+          - type: tile
+            entity: sensor.strom_kosten_monat
+            name: Kosten Monat
+          - type: statistics-graph
+            title: Verbrauch pro Tag
+            entities:
+              - entity: "sensor.stromzahler_bezug"
+                name: Stromzähler
+            stat_types:
+              - change
+            period: day
+            chart_type: bar
+            days_to_show: 30
+            grid_options:
+              columns: 12
+              rows: 4
+      - type: grid
+        cards:
+          - type: heading
+            heading: Grundlast
+            icon: "mdi:sleep"
+          - type: tile
+            entity: sensor.grundlast
+            name: "Grundlast (24 Std.)"
+          - type: tile
+            entity: sensor.grundlast_pro_jahr
+            name: Grundlast kostet im Jahr
+          - type: heading
+            heading: Geräte
+            heading_style: subtitle
+          - type: tile
+            entity: sensor.kaffeemaschine_kosten_monat
+            name: Kaffeemaschine Monat
+          - type: tile
+            entity: sensor.kaffeemaschine_derzeitiger_verbrauch
+            name: Kaffeemaschine jetzt
+          - type: tile
+            entity: input_number.strompreis
+            name: Strompreis
+            features:
+              - type: numeric-input
+                style: buttons
+            grid_options:
+              columns: 12

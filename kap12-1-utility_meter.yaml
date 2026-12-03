@@ -1,0 +1,9 @@
+utility_meter:
+  strom_heute:
+    name: "Strom heute"
+    source: sensor.stromzahler_bezug
+    cycle: daily
+  strom_monat:
+    name: "Strom Monat"
+    source: sensor.stromzahler_bezug
+    cycle: monthly

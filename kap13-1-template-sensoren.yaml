@@ -1,0 +1,16 @@
+      - name: "Strom Kosten heute"
+        unique_id: strom_kosten_heute
+        unit_of_measurement: "€"
+        icon: mdi:cash
+        state: >
+          {{ (states('sensor.strom_heute') | float(0)
+              * states('input_number.strompreis') | float(0)) | round(2) }}
+        availability: "{{ states('sensor.strom_heute') | is_number }}"
+      - name: "Strom Kosten Monat"
+        unique_id: strom_kosten_monat
+        unit_of_measurement: "€"
+        icon: mdi:cash
+        state: >
+          {{ (states('sensor.strom_monat') | float(0)
+              * states('input_number.strompreis') | float(0)) | round(2) }}
+        availability: "{{ states('sensor.strom_monat') | is_number }}"

@@ -1,0 +1,9 @@
+  - platform: statistics
+    name: "Grundlast"
+    unique_id: grundlast_percentile
+    entity_id: sensor.leistung_am_zahler
+    state_characteristic: percentile
+    percentile: 5
+    sampling_size: 10000
+    max_age:
+      hours: 24

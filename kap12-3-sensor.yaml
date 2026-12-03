@@ -1,0 +1,8 @@
+sensor:
+  - platform: statistics
+    name: "Kaffeemaschine Spitze 15 Minuten"
+    unique_id: kaffeemaschine_spitze_15min
+    entity_id: sensor.kaffeemaschine_derzeitiger_verbrauch
+    state_characteristic: value_max
+    max_age:
+      minutes: 15

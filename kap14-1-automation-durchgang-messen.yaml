@@ -1,0 +1,70 @@
+alias: Durchgang messen
+description: Misst, was ein Gerät pro Durchgang verbraucht.
+mode: single
+triggers:
+  - trigger: state
+    entity_id: input_boolean.durchgang_messen
+    to: "on"
+    id: start
+  - trigger: state
+    entity_id: input_boolean.durchgang_messen
+    to: "off"
+    id: stopp
+  - trigger: state
+    entity_id: input_boolean.durchgang_messen
+    to: "on"
+    for:
+      hours: 4
+    id: vergessen
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: start
+        sequence:
+          - action: input_number.set_value
+            target:
+              entity_id: input_number.durchgang_start
+            data:
+              value: "{{ states('sensor.stromzahler_bezug') | float }}"
+          - action: input_datetime.set_datetime
+            target:
+              entity_id: input_datetime.durchgang_beginn
+            data:
+              timestamp: "{{ now().timestamp() }}"
+      - conditions:
+          - condition: trigger
+            id: vergessen
+        sequence:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.durchgang_messen
+      - conditions:
+          - condition: trigger
+            id: stopp
+        sequence:
+          - variables:
+              gesamt: "{{ states('sensor.stromzahler_bezug') | float - states('input_number.durchgang_start') | float }}"
+              stunden: "{{ (now().timestamp() - state_attr('input_datetime.durchgang_beginn', 'timestamp')) / 3600 }}"
+              sockel: "{{ states('sensor.grundlast') | float(0) * stunden }}"
+              geraet: "{{ [gesamt - sockel, 0] | max }}"
+              kosten: "{{ geraet * states('input_number.strompreis') | float }}"
+              text: >-
+                {{ states('input_select.durchgang_gerat') }}:
+                {{ '%.2f' | format(geraet) | replace('.', ',') }} kWh
+                in {{ (stunden * 60) | round(0) | int }} Minuten,
+                etwa {{ '%.2f' | format(kosten) | replace('.', ',') }} Euro
+          - action: input_text.set_value
+            target:
+              entity_id: input_text.durchgang_ergebnis
+            data:
+              value: "{{ text }}"
+          - action: logbook.log
+            data:
+              name: Durchgang
+              message: "{{ text }}"
+              entity_id: input_select.durchgang_gerat
+          - action: notify.mobile_app_iphone
+            data:
+              title: Durchgang gemessen
+              message: "{{ text }}"

@@ -1,0 +1,8 @@
+  strom_woche:
+    name: "Strom Woche"
+    source: sensor.stromzahler_bezug
+    cycle: weekly
+  kaffeemaschine_woche:
+    name: "Kaffeemaschine Woche"
+    source: sensor.kaffeemaschine_der_verbrauch_dieses_monats
+    cycle: weekly

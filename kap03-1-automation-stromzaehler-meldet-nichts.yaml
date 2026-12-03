@@ -1,0 +1,16 @@
+alias: Stromzähler meldet nichts
+description: Zählerstand seit 30 Minuten unverändert
+triggers:
+  - trigger: template
+    value_template: >
+      {{ now() - states.sensor.obi_sensor_abc123_verbrauch.last_changed
+         > timedelta(minutes=30) }}
+actions:
+  - action: persistent_notification.create
+    data:
+      title: Stromzähler
+      message: >
+        Seit {{ states.sensor.obi_sensor_abc123_verbrauch.last_changed
+        | as_local | as_timestamp | timestamp_custom('%H:%M') }} Uhr kein neuer Zählerstand.
+        Protokoll und Anmeldung prüfen.
+mode: single

@@ -1,0 +1,29 @@
+alias: Börsenstrom mitrechnen
+triggers:
+  - trigger: state
+    entity_id: sensor.stromzahler_bezug
+conditions:
+  - condition: template
+    value_template: >
+      {% set d = trigger.to_state.state | float(0)
+                 - trigger.from_state.state | float(0) %}
+      {{ trigger.from_state.state | is_number
+         and trigger.to_state.state | is_number
+         and 0 < d < 5
+         and states('sensor.nord_pool_ger_aktueller_preis') | is_number }}
+actions:
+  - variables:
+      kwh: "{{ trigger.to_state.state | float - trigger.from_state.state | float }}"
+  - action: input_number.set_value
+    target:
+      entity_id: input_number.borsenstrom_menge
+    data:
+      value: "{{ (states('input_number.borsenstrom_menge') | float + kwh) | round(3) }}"
+  - action: input_number.set_value
+    target:
+      entity_id: input_number.borsenstrom_kosten
+    data:
+      value: >
+        {{ (states('input_number.borsenstrom_kosten') | float
+            + kwh * states('sensor.nord_pool_ger_aktueller_preis') | float) | round(4) }}
+mode: queued

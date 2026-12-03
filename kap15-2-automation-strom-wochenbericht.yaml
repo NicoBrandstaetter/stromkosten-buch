@@ -1,0 +1,24 @@
+alias: Strom-Wochenbericht
+triggers:
+  - trigger: time
+    at: "07:00:00"
+conditions:
+  - condition: time
+    weekday: [mon]
+actions:
+  - variables:
+      preis: "{{ states('input_number.strompreis') | float(0) }}"
+      woche: "{{ state_attr('sensor.strom_woche', 'last_period') | float(0) }}"
+      kaffee: "{{ state_attr('sensor.kaffeemaschine_woche', 'last_period') | float(0) }}"
+      grund: "{{ states('sensor.grundlast') | float(0) * 1000 }}"
+  - action: notify.mobile_app_iphone
+    data:
+      title: Strom letzte Woche
+      message: >
+        {{ woche | round(1) | string | replace('.', ',') }} kWh,
+        etwa {{ '%.2f' | format(woche * preis) | replace('.', ',') }} €.
+        Grundlast {{ grund | round(0) | int }} W, das sind
+        {{ (grund / 1000 * 8760 * preis) | round(0) | int }} € im Jahr.
+        Kaffeemaschine {{ kaffee | round(1) | string | replace('.', ',') }} kWh
+        ({{ '%.2f' | format(kaffee * preis) | replace('.', ',') }} €).
+mode: single
